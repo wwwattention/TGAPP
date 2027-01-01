@@ -1,0 +1,68 @@
+.cover {
+  display: block;
+  height: min(17.5rem, 38dvh);
+  margin: 0 auto -0.75rem;
+}
+
+.low {
+  height: 8.5rem;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.625rem;
+  padding: 0 1rem 1.5rem;
+}
+
+.body strong {
+  font-weight: 600;
+}
+
+.soft {
+  color: var(--soft);
+}
+
+.note {
+  flex: none;
+  color: var(--soft);
+}
+
+.problem {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.problem:empty {
+  display: none;
+}
+
+.needed {
+  margin-top: 0.5rem;
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius);
+  background: var(--tint);
+  font-weight: 600;
+}
+
+.steps {
+  counter-reset: step;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  align-items: baseline;
+  padding: 0.75rem 0;
+  counter-increment: step;
+}
+
+.steps li + li {
+  border-top: 1px solid var(--line);
+}
+
+.steps li::before {
+  color: var(--deep);
+  font: 900 1.75rem / 1 var(--display);
+  content: counter(step);
+}

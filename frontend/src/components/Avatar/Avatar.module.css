@@ -1,0 +1,15 @@
+.avatar {
+  display: grid;
+  flex: none;
+  width: 2.75em;
+  height: 2.75em;
+  border-radius: 50%;
+  background: var(--deep);
+  color: var(--paper);
+  object-fit: cover;
+  place-items: center;
+}
+
+.initial {
+  font: 900 1.5em / 1 var(--display);
+}

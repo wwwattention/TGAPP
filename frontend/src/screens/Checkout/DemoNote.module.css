@@ -1,0 +1,5 @@
+.note {
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius);
+  background: var(--tint);
+}

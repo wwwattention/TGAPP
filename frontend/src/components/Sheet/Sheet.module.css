@@ -1,0 +1,76 @@
+.sheet {
+  width: 100%;
+  max-width: var(--column);
+  max-height: calc(100% - var(--inset-top) - 1rem);
+  margin: auto auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-large) var(--radius-large) 0 0;
+  background: var(--paper);
+  color: var(--text);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transition: translate 0.2s ease-out;
+  animation: rise 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sheet::backdrop {
+  background: var(--scrim);
+  animation: appear 0.2s;
+}
+
+.sheet:focus-visible {
+  outline: none;
+}
+
+/* From where the finger has left it. */
+.closing {
+  animation: leave 0.2s ease-in forwards;
+}
+
+.closing::backdrop {
+  animation: vanish 0.2s forwards;
+}
+
+.top {
+  position: relative;
+  touch-action: none;
+  cursor: grab;
+}
+
+.top::before {
+  position: absolute;
+  top: 0.625rem;
+  left: 50%;
+  width: 2.5rem;
+  height: 0.25rem;
+  margin-left: -1.25rem;
+  border-radius: 1rem;
+  background: var(--text);
+  opacity: 0.3;
+  content: '';
+}
+
+@keyframes rise {
+  from {
+    translate: 0 100%;
+  }
+}
+
+@keyframes leave {
+  to {
+    translate: 0 100%;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes vanish {
+  to {
+    opacity: 0;
+  }
+}

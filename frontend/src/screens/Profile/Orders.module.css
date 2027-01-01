@@ -1,0 +1,34 @@
+.what {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.total {
+  flex: none;
+  max-width: 45%;
+  text-align: right;
+}
+
+.total strong {
+  font-size: 1.375rem;
+}
+
+.what small,
+.total small {
+  display: block;
+  color: var(--soft);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.what small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.total .underWay {
+  color: var(--deep);
+  font-weight: 600;
+}

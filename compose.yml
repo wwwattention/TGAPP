@@ -1,0 +1,30 @@
+# The app in a Telegram emulator, no bot token needed: docker compose up
+# Never put this file on a server: the emulator signs people in without Telegram.
+services:
+  api:
+    build: { context: ., target: server }
+    command: sh -c "python manage.py migrate -v 0 && python manage.py demo && python manage.py runserver 0.0.0.0:8000"
+    environment:
+      DJANGO_DEBUG: "true"
+      SQLITE_DB_PATH: /data/db.sqlite3
+    volumes:
+      - ./backend:/app/backend
+      - data:/data
+    healthcheck:
+      test: python -c "from urllib.request import urlopen; urlopen('http://localhost:8000/api/health/')"
+      interval: 2s
+      retries: 30
+
+  web:
+    build: { context: ., target: frontend }
+    command: yarn dev --host 0.0.0.0
+    environment:
+      BACKEND_URL: http://api:8000
+    volumes:
+      - ./frontend/src:/app/src
+    ports: ["127.0.0.1:5173:5173"]
+    depends_on:
+      api: { condition: service_healthy }
+
+volumes:
+  data:

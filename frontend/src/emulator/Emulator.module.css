@@ -1,0 +1,145 @@
+/* The tasks, the phone on its poster, the settings with the log. */
+.emulator {
+  display: grid;
+  grid-template-columns: 1fr minmax(29rem, 32rem) 1fr;
+  height: 100dvh;
+}
+
+.stage {
+  display: grid;
+  order: 1;
+  background: var(--field);
+  isolation: isolate;
+  place-items: center;
+}
+
+.panel {
+  display: contents;
+}
+
+.panel > * {
+  width: 100%;
+  max-width: 30rem;
+  padding: 3.5rem 3rem;
+  overflow-y: auto;
+}
+
+.panel > :first-child {
+  justify-self: end;
+}
+
+.panel > :last-child {
+  order: 2;
+}
+
+.toggle {
+  display: none;
+}
+
+/* The screen is 390 wide, the rest is the body: a frame, its lit edge, two buttons. */
+.phone {
+  --shell: #1a1626;
+  --shell-edge: #57506b;
+
+  position: relative;
+  width: 25.625rem;
+  height: min(52.75rem, calc(100dvh - 3.5rem));
+  border: 0.625rem solid var(--shell);
+  border-radius: 3.25rem;
+  background: var(--shell);
+  box-shadow:
+    0 0 0 2px var(--shell-edge),
+    0 2.5rem 3.5rem -1.75rem rgb(26 22 38 / 0.45);
+}
+
+.phone::before,
+.phone::after {
+  position: absolute;
+  z-index: -1;
+  right: calc(-0.625rem - 5px);
+  width: 6px;
+  border-radius: 0 3px 3px 0;
+  background: var(--shell-edge);
+  content: '';
+}
+
+.phone::before {
+  top: 8rem;
+  height: 3rem;
+}
+
+.phone::after {
+  top: 12.5rem;
+  height: 5.5rem;
+}
+
+@media (width < 80rem) {
+  .emulator {
+    grid-template-columns: 29rem 1fr;
+  }
+
+  .stage {
+    order: 0;
+  }
+
+  .panel {
+    display: block;
+    overflow-y: auto;
+  }
+
+  .panel > * {
+    overflow-y: visible;
+  }
+
+  .panel > :last-child {
+    padding-top: 0;
+  }
+}
+
+@media (width < 56rem) {
+  .emulator {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .toggle {
+    display: block;
+    flex: none;
+    min-height: 2.75rem;
+    background: var(--accent);
+    font-weight: 600;
+  }
+
+  .stage {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .phone {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .phone::before,
+  .phone::after {
+    display: none;
+  }
+
+  .panel {
+    position: fixed;
+    inset: 2.75rem 0 0;
+    display: none;
+    background: var(--paper);
+  }
+
+  .panel > * {
+    padding: 2rem 1.25rem;
+  }
+
+  .panel.open {
+    display: block;
+  }
+}

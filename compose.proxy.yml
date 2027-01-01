@@ -1,0 +1,12 @@
+# For a server where nginx or another web server already holds ports 80 and 443:
+# docker compose -f compose.prod.yml -f compose.proxy.yml up -d --build
+services:
+  web:
+    environment:
+      # Plain http for any host, https is the work of the server in front.
+      DOMAIN: ":80"
+      CADDY_OPTIONS: |
+        servers {
+          trusted_proxies static private_ranges
+        }
+    ports: !override ["127.0.0.1:${WEB_PORT:-8080}:80"]

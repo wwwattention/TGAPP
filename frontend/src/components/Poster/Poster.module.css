@@ -1,0 +1,38 @@
+.poster {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.875rem;
+  width: 100%;
+  min-height: calc(100% - var(--inset-top));
+  padding: 2rem 1.25rem 1.5rem;
+  background: var(--field);
+}
+
+.poster h1 {
+  font-size: 4.5rem;
+}
+
+.poster p {
+  max-width: 19rem;
+  font-size: 1.125rem;
+}
+
+.poster img {
+  flex: 1 1 0;
+  align-self: center;
+  width: 21rem;
+  max-width: 100%;
+  min-height: 9rem;
+  max-height: 21rem;
+  margin-top: auto;
+  object-fit: contain;
+  object-position: bottom;
+}
+
+@media (width < 22.5rem) {
+  .poster h1 {
+    font-size: 3.625rem;
+  }
+}

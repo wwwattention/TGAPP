@@ -1,0 +1,16 @@
+.outside {
+  display: flex;
+  height: 100dvh;
+}
+
+.outside a {
+  display: grid;
+  min-height: 3.375rem;
+  padding: 0.5rem 1.625rem;
+  border-radius: var(--radius);
+  background: var(--button);
+  color: var(--on-button);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  place-items: center;
+}

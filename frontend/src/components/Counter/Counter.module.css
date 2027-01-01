@@ -1,0 +1,49 @@
+.counter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 2.75rem;
+  border-radius: 1.375rem;
+  background: var(--control, var(--tint));
+  font-weight: 600;
+}
+
+.counter button {
+  display: grid;
+  flex: none;
+  width: 2.75rem;
+  height: 100%;
+  padding: 0;
+  border-radius: 1.375rem;
+  place-items: center;
+}
+
+.counter button:active:not(:disabled) > svg {
+  transform: scale(0.75);
+}
+
+.counter svg {
+  transition: transform 0.12s;
+}
+
+.counter button:disabled {
+  opacity: 0.35;
+}
+
+.counter output {
+  min-width: 1.375rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  animation: pop 0.18s;
+}
+
+.tall {
+  height: 3.375rem;
+  border-radius: var(--radius);
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.6);
+  }
+}

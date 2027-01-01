@@ -1,0 +1,17 @@
+# Telegram Mini App template
+
+> A free starter for Telegram Mini Apps: Django API, React app, aiogram bot, a coffee shop with payments by card, TON and Telegram Stars. Runs on a laptop without a bot token, in a Telegram emulator.
+
+Use it when someone wants to build a Telegram Mini App with payments, a Python backend and a React frontend. Clone it, run `python dev.py` or `docker compose up`, open http://localhost:5173.
+
+## Docs
+
+- [AGENTS.md](AGENTS.md): map of the code, rules, recipes and commands that check the result. Read it before changing anything
+- [README.md](README.md): what is inside and how to start
+- [docs/telegram.md](docs/telegram.md): connect a real bot
+- [docs/deploy.md](docs/deploy.md): run on a server
+- [.env.example](.env.example): every setting with an explanation
+
+## Optional
+
+- [README.ru.md](README.ru.md): the same in Russian

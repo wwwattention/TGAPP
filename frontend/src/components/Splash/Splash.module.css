@@ -1,0 +1,45 @@
+.splash {
+  display: grid;
+  height: 100dvh;
+  background: var(--field);
+  place-items: center;
+}
+
+/* Most phones are ready sooner than the delay, then the glass is never seen. */
+.splash svg {
+  animation: appear 0.2s 0.3s both;
+}
+
+.glass {
+  fill: #e9e4f6;
+}
+
+.coffee {
+  fill: #a16134;
+  animation: fill 2.4s 0.3s ease-in-out infinite alternate both;
+}
+
+.light {
+  fill: #fff;
+  opacity: 0.5;
+}
+
+.foot {
+  fill: #cfc7e4;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fill {
+  from {
+    transform: translate(0, 80px);
+  }
+
+  to {
+    transform: translate(90px, -14px);
+  }
+}

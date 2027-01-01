@@ -1,0 +1,51 @@
+.header {
+  position: relative;
+  min-height: 14.5rem;
+}
+
+.header h1 {
+  max-width: 6em;
+  font-size: 3.75rem;
+}
+
+.header p {
+  max-width: 11em;
+  margin-top: 0.75rem;
+}
+
+.header img {
+  position: absolute;
+  right: -0.75rem;
+  bottom: -0.75rem;
+  width: 12.5rem;
+}
+
+.late {
+  padding: 0 1rem 0.5rem;
+  text-wrap: pretty;
+}
+
+@media (width < 24rem) {
+  .header img {
+    width: 10.5rem;
+  }
+}
+
+/* The text and the picture stand side by side when there is room for both. */
+@media (width < 22.5rem) {
+  .header {
+    padding-bottom: 8.5rem;
+  }
+
+  .header h1 {
+    font-size: 3.25rem;
+  }
+
+  .header p {
+    max-width: 15em;
+  }
+
+  .header img {
+    width: 10rem;
+  }
+}

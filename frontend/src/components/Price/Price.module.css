@@ -1,0 +1,8 @@
+.price {
+  font-family: var(--display);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: 0.002em;
+  white-space: nowrap;
+}

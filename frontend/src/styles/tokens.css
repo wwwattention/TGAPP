@@ -1,0 +1,64 @@
+/*
+ * Repaint the app here. Change --main first: headers, tiles and the dark theme follow it.
+ * Keep it light, dark text stands on it. --deep is the same colour, dark enough for text.
+ */
+:root {
+  --main: #b9a5ff;
+  --deep: #5b43c4;
+  --accent: #ffcb5c;
+  --danger: #b3261e;
+
+  --ink: #1a1626;
+  --paper: #ffffff;
+  --field: var(--main);
+  /* Under pictures and quiet controls. */
+  --tint: color-mix(in srgb, var(--main) 27%, var(--paper));
+  /* A tile with something in the order. */
+  --picked: var(--main);
+  /* What lies on a tint. */
+  --raised: #ffffff;
+  --text: var(--ink);
+  --soft: #635d72;
+  --line: #e6e2ee;
+  --edge: #938ba6;
+  --button: var(--ink);
+  --on-button: #ffffff;
+  --scrim: rgb(26 22 38 / 0.55);
+
+  --display: 'Sofia Sans Extra Condensed', 'Arial Narrow', sans-serif;
+  --body: 'Onest Variable', system-ui, sans-serif;
+
+  /* Controls and small pictures, then surfaces. */
+  --radius: 1rem;
+  --radius-large: 1.5rem;
+  --column: 30rem;
+
+  --inset-top: calc(
+    var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px)
+  );
+  --inset-bottom: calc(
+    var(--tg-safe-area-inset-bottom, 0px) + var(--tg-content-safe-area-inset-bottom, 0px)
+  );
+}
+
+/* The nearer, the lighter: paper, tint, field, raised, picked. */
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --deep: var(--main);
+  --accent: #613d23;
+  --danger: #ff9a8c;
+
+  --paper: #17141f;
+  --field: color-mix(in srgb, var(--main) 21%, var(--paper));
+  --tint: color-mix(in srgb, var(--main) 12%, var(--paper));
+  --picked: color-mix(in srgb, var(--main) 42%, var(--paper));
+  --raised: color-mix(in srgb, var(--main) 27%, var(--paper));
+  --text: #f7f5fc;
+  --soft: #b0a9c0;
+  --line: #342e42;
+  --edge: #6f6785;
+  --button: var(--main);
+  --on-button: var(--ink);
+  --scrim: rgb(8 6 14 / 0.65);
+}

@@ -1,0 +1,33 @@
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3.375rem;
+  padding: 0.5rem 1.625rem;
+  border-radius: var(--radius);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  transition: transform 0.12s;
+}
+
+.button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.button:disabled {
+  opacity: 0.55;
+}
+
+.action {
+  background: var(--button);
+  color: var(--on-button);
+}
+
+.quiet {
+  min-height: 3rem;
+  background: var(--quiet, var(--tint));
+  font-size: 1rem;
+}

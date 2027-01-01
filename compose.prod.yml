@@ -1,0 +1,101 @@
+# A server with https: docker compose -f compose.prod.yml up -d --build
+x-server: &server
+  build: { context: ., target: server }
+  restart: unless-stopped
+  environment: &environment
+    DJANGO_ALLOWED_HOSTS: ${DOMAIN:?Set DOMAIN in .env},api,localhost
+    CSRF_TRUSTED_ORIGINS: https://${DOMAIN}
+    SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in .env}
+    BOT_SECRET: ${BOT_SECRET:?Set BOT_SECRET in .env}
+    TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:?Set TELEGRAM_BOT_TOKEN in .env}
+    WEB_APP_URL: https://${DOMAIN}
+    POSTGRES_HOST: db
+    POSTGRES_DB: app
+    POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    APP_NAME: ${APP_NAME:-Corner Coffee}
+    TIME_ZONE: ${TIME_ZONE:-UTC}
+    ADMIN_IDS: ${ADMIN_IDS:-}
+    DEMO: ${DEMO:-}
+    INVITE_BONUS: ${INVITE_BONUS:-200}
+    CURRENCY: ${CURRENCY:-USD}
+    PROVIDER_TOKEN: ${PROVIDER_TOKEN:-}
+    LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    TON_WALLET: ${TON_WALLET:-}
+    TON_NETWORK: ${TON_NETWORK:-mainnet}
+    TONCENTER_API_KEY: ${TONCENTER_API_KEY:-}
+
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: pg_isready -U postgres -d app
+      interval: 3s
+      retries: 20
+
+  migrate:
+    <<: *server
+    command: sh -c "python manage.py migrate && python manage.py createcachetable"
+    restart: on-failure:3
+    depends_on:
+      db: { condition: service_healthy }
+
+  api:
+    <<: *server
+    command: gunicorn config.wsgi --bind 0.0.0.0:8000 --workers 3 --threads 4
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    healthcheck:
+      test: python -c "from urllib.request import urlopen; urlopen('http://localhost:8000/api/health/')"
+      interval: 10s
+      start_interval: 1s
+      start_period: 30s
+
+  bot:
+    <<: *server
+    working_dir: /app/bot
+    command: python bot.py
+    environment:
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN}
+      BOT_SECRET: ${BOT_SECRET}
+      BACKEND_URL: http://api:8000
+      WEB_APP_URL: https://${DOMAIN}
+      OUTBOX_PATH: /data/outbox.sqlite3
+      APP_NAME: ${APP_NAME:-Corner Coffee}
+      ADMIN_IDS: ${ADMIN_IDS:-}
+      COMMUNITY_URL: ${COMMUNITY_URL:-}
+      SUPPORT_CONTACT: ${SUPPORT_CONTACT:-}
+      TERMS_URL: ${TERMS_URL:-}
+    volumes:
+      # Holds payments that have not reached the API yet.
+      - bot:/data
+    depends_on:
+      api: { condition: service_healthy }
+
+  # Finds TON payments of people who closed the app before the transfer arrived.
+  ton:
+    <<: *server
+    command: sh -c "while true; do python manage.py check_ton_payments; sleep 60; done"
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  web:
+    build: { context: ., target: web }
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN}
+    ports: ["80:80", "443:443", "443:443/udp"]
+    volumes:
+      - caddy:/data
+    depends_on:
+      api: { condition: service_healthy }
+
+volumes:
+  db:
+  bot:
+  caddy:

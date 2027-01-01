@@ -1,0 +1,21 @@
+.main {
+  display: flex;
+  flex-direction: column;
+  max-width: var(--column);
+  height: 100dvh;
+  margin: 0 auto;
+  padding-bottom: var(--inset-bottom);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* On a full screen the clock and the buttons of Telegram lie over the app. */
+.main::before {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  flex: none;
+  height: var(--inset-top);
+  background: var(--header);
+  content: '';
+}
